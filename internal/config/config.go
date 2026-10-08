@@ -44,6 +44,11 @@ type Config struct {
 	// AuthDir is the directory where authentication token files are stored.
 	AuthDir string `yaml:"auth-dir" json:"-"`
 
+	// OAuthCallbackPage is an optional absolute path to an html/template file rendered after a
+	// provider's OAuth redirect instead of the built-in page. It is kept out of the management
+	// API so only someone who can edit config.yaml can point the server at a local file.
+	OAuthCallbackPage string `yaml:"oauth-callback-page,omitempty" json:"-"`
+
 	// Debug enables or disables debug-level logging and other debug features.
 	Debug bool `yaml:"debug" json:"debug"`
 

@@ -859,6 +859,12 @@ oauth:
   # Authentication directory (supports ~ for home directory)
   auth-dir: "~/.cli-proxy-api"
 
+  # Optional page shown in the browser after a provider's OAuth redirect (absolute path).
+  # The file is a Go html/template that receives .ProviderID ("codex"), .Provider ("Codex"),
+  # .Success, and .Error (the provider's error or an expired-session message).
+  # The file is read on every callback; if it can't be read or rendered, the built-in page is used.
+  # callback-page: "/path/to/oauth-callback.html"
+
   # Core auth auto-refresh and manual refresh-all worker pool size (OAuth/file-based auth token refresh).
   # When > 0, overrides the default worker count (16).
   # auth-auto-refresh-workers: 16

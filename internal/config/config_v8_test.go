@@ -933,3 +933,24 @@ func TestV8SecretHashResolvesReferences(t *testing.T) {
 		})
 	}
 }
+
+func TestV8OAuthCallbackPage(t *testing.T) {
+	cfg, err := ParseConfigBytes([]byte("config-version: 8\noauth:\n  callback-page: /srv/page.html\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.OAuthCallbackPage != "/srv/page.html" {
+		t.Fatalf("callback page: %q", cfg.OAuthCallbackPage)
+	}
+	path := filepath.Join(t.TempDir(), "config.yaml")
+	if err = os.WriteFile(path, []byte("config-version: 8\noauth:\n  callback-page: /srv/page.html\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = SaveConfigPreserveComments(path, cfg); err != nil {
+		t.Fatal(err)
+	}
+	saved, _ := os.ReadFile(path)
+	if strings.Contains(string(saved), "oauth-callback-page") || !strings.Contains(string(saved), "callback-page: /srv/page.html") {
+		t.Fatalf("saved config lost the v8 path:\n%s", saved)
+	}
+}
